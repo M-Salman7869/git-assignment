@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — NexaStudio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .services-grid {
+      padding: 5rem 0;
+    }
+
+    .big-service-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--white);
+      margin-bottom: 1.5rem;
+      transition: box-shadow .25s, transform .25s;
+    }
+
+
+    .big-service-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+
+    .bsc-head {
+      background: var(--ink);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .bsc-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .bsc-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: .4rem;
+    }
+
+    .bsc-subtitle {
+      font-size: .85rem;
+      color: rgba(247, 244, 239, .4);
+      font-weight: 300;
+    }
+
+    .bsc-body {
+      padding: 2rem 2.5rem;
+    }
+
+    .bsc-desc {
+      font-size: .92rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .feature-list li {
+      font-size: .85rem;
+      color: var(--ink);
+      padding: .55rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+
+    .feature-list li:last-child {
+      border-bottom: none;
+    }
+
+    .feature-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .process-section {
+      background: var(--ink);
+      padding: 5rem 0;
+    }
+
+    .process-step {
+      padding: 2rem;
+      border-left: 1px solid rgba(247, 244, 239, .08);
+    }
+
+    .process-step:first-child {
+      border-left: none;
+    }
+
+    .process-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: .5rem;
+    }
+
+    .process-title {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--cream);
+      margin-bottom: .5rem;
+    }
+
+    .process-desc {
+      font-size: .82rem;
+      font-weight: 300;
+      color: rgba(247, 244, 239, .45);
+      line-height: 1.7;
+    }
+
+    .pricing-section {
+      padding: 5rem 0;
+      background: var(--white);
+    }
+
+    .price-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2rem;
+      height: 100%;
+      background: var(--white);
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+
+    .price-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-h);
+    }
+
+    .price-card.featured {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .price-badge {
+      font-size: .62rem;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      padding: .3rem .8rem;
+      border-radius: 2px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .price-plan {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: .3rem;
+    }
+
+    .price-plan.light {
+      color: var(--cream);
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin: .8rem 0 .3rem;
+    }
+
+    .price-period {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .price-period.light {
+      color: rgba(247, 244, 239, .4);
+    }
+
+    .price-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+    }
+
+    .price-features li {
+      font-size: .84rem;
+      padding: .5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+
+    .price-features li.light {
+      color: rgba(247, 244, 239, .7);
+      border-bottom-color: rgba(247, 244, 239, .08);
+    }
+
+    .price-features li::before {
+      content: '✓';
+      font-size: .7rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (max-width: 575.98px) {
+      .bsc-head {
+        flex-direction: column;
+        gap: .5rem;
+        padding: 1.5rem;
+      }
+
+      .bsc-body {
+        padding: 1.5rem;
+      }
+
+      .process-step {
+        border-left: none;
+        border-top: 1px solid rgba(247, 244, 239, .08);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="site-nav navbar navbar-expand-lg">
+    <div class="container">
+      <a class="nav-brand" href="index.html">Salman Nexa<span>Studio</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <img src="./img/img03.jpg" width="100" height="100" alt="Service Image" class="nav-hero-img">
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn-nav" href="contact.html">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <p class="page-eyebrow">What we offer</p>
+      <h1 class="page-title">Services built for<br /><em>ambitious brands.</em></h1>
+      <p class="page-subtitle">From brand identity to full-stack web development — every service is strategy-led and
+        craft-executed.</p>
+    </div>
+  </div>
+
+  <!-- SERVICES GRID -->
+  <section class="services-grid">
+    <div class="container">
+
+      <div class="big-service-card">
+        <div class="bsc-head">
+          <div class="bsc-num">01</div>
+          <div>
+            <h2 class="bsc-title">Brand Design & Identity</h2>
+            <p class="bsc-subtitle">Visual strategy · Logo · Typography · Colour systems</p>
+          </div>
+        </div>
+        <div class="bsc-body">
+          <div class="row g-4">
+            <div class="col-md-7">
+              <p class="bsc-desc">We create brand identities that are more than logos — they're strategic tools. Every
+                element is designed with intent, from the typefaces that carry your tone to the colour palette that
+                shapes perception. We help you build a visual language your audience instantly recognises and trusts.
+              </p>
+              <a href="contact.html" class="btn-primary-custom">Start a brand project</a>
+            </div>
+            <div class="col-md-5">
+              <ul class="feature-list">
+                <li>Brand discovery & strategy workshop</li>
+                <li>Logo design & variations</li>
+                <li>Typography & colour system</li>
+                <li>Brand guidelines document</li>
+                <li>Business card & stationery design</li>
+                <li>Social media kit</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="big-service-card">
+        <div class="bsc-head">
+          <div class="bsc-num">02</div>
+          <div>
+            <h2 class="bsc-title">Web Design & Development</h2>
+            <p class="bsc-subtitle">UI/UX · React · CMS · E-Commerce · Responsive</p>
+          </div>
+        </div>
+        <div class="bsc-body">
+          <div class="row g-4">
+            <div class="col-md-7">
+              <p class="bsc-desc">We design and build websites that perform. Clean architecture, responsive layouts, and
+                pixel-perfect interfaces engineered for speed and conversion. Whether it's a marketing site, SaaS
+                dashboard, or e-commerce store — we bring clarity and craft to every project.</p>
+              <a href="contact.html" class="btn-primary-custom">Start a web project</a>
+            </div>
+            <div class="col-md-5">
+              <ul class="feature-list">
+                <li>UX research & wireframing</li>
+                <li>High-fidelity UI design</li>
+                <li>Responsive frontend development</li>
+                <li>CMS integration (Webflow, WordPress)</li>
+                <li>E-commerce (Shopify, WooCommerce)</li>
+                <li>Performance & SEO optimisation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="big-service-card">
+        <div class="bsc-head">
+          <div class="bsc-num">03</div>
+          <div>
+            <h2 class="bsc-title">Digital Strategy & Consulting</h2>
+            <p class="bsc-subtitle">Audits · Roadmaps · Competitive research · Growth</p>
+          </div>
+        </div>
+        <div class="bsc-body">
+          <div class="row g-4">
+            <div class="col-md-7">
+              <p class="bsc-desc">Before we build, we think. Our strategy engagements help businesses understand their
+                digital landscape, identify opportunities, and create a clear roadmap for growth. We work with founders,
+                marketing leads, and product teams to align vision with execution.</p>
+              <a href="contact.html" class="btn-primary-custom">Book a strategy call</a>
+            </div>
+            <div class="col-md-5">
+              <ul class="feature-list">
+                <li>Digital brand audit</li>
+                <li>Competitor & market analysis</li>
+                <li>Content & channel strategy</li>
+                <li>Conversion rate optimisation</li>
+                <li>12-month digital roadmap</li>
+                <li>Ongoing advisory retainer</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="container">
+      <div class="row mb-5">
+        <div class="col-md-6">
+          <p class="section-label" style="color:var(--accent);">How we work</p>
+          <h2 class="section-title" style="color:var(--cream);margin-bottom:0;">Our process,<br />your peace of mind.
+          </h2>
+        </div>
+      </div>
+      <div class="row g-0">
+        <div class="col-sm-6 col-lg-3">
+          <div class="process-step">
+            <div class="process-num">01</div>
+            <div class="process-title">Discovery</div>
+            <p class="process-desc">We learn your business, audience, and goals through structured workshops and
+              research.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="process-step">
+            <div class="process-num">02</div>
+            <div class="process-title">Strategy</div>
+            <p class="process-desc">We define scope, deliverables, and a roadmap that aligns everyone before we touch a
+              tool.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="process-step">
+            <div class="process-num">03</div>
+            <div class="process-title">Design & Build</div>
+            <p class="process-desc">Iterative design sprints with regular check-ins. You're never left in the dark.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="process-step">
+            <div class="process-num">04</div>
+            <div class="process-title">Launch & Support</div>
+            <p class="process-desc">We handle launch and provide ongoing support, so you can focus on growing your
+              business.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="container">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Simple, transparent<br />project pricing.</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="price-card">
+            <div class="price-plan">Starter</div>
+            <div class="price-amount">$2,500</div>
+            <p class="price-period">one-time project fee</p>
+            <ul class="price-features">
+              <li>Logo + brand basics</li>
+              <li>3-page website</li>
+              <li>Mobile responsive</li>
+              <li>2 revision rounds</li>
+              <li>14-day turnaround</li>
+            </ul>
+            <a href="contact.html" class="btn-ghost" style="width:100%;text-align:center;">Get started</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="price-card featured">
+            <span class="price-badge">Most popular</span>
+            <div class="price-plan light">Studio</div>
+            <div class="price-amount">$6,500</div>
+            <p class="price-period light">one-time project fee</p>
+            <ul class="price-features">
+              <li class="light">Full brand identity system</li>
+              <li class="light">Up to 8-page website</li>
+              <li class="light">CMS integration</li>
+              <li class="light">Unlimited revisions</li>
+              <li class="light">SEO optimisation</li>
+              <li class="light">30-day post-launch support</li>
+            </ul>
+            <a href="contact.html" class="btn-primary-custom" style="width:100%;text-align:center;">Get started</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="price-card">
+            <div class="price-plan">Enterprise</div>
+            <div class="price-amount" style="font-size:2rem;">Custom</div>
+            <p class="price-period">tailored to your needs</p>
+            <ul class="price-features">
+              <li>Everything in Studio</li>
+              <li>E-commerce store</li>
+              <li>Custom integrations</li>
+              <li>Dedicated project manager</li>
+              <li>Ongoing retainer available</li>
+            </ul>
+            <a href="contact.html" class="btn-ghost" style="width:100%;text-align:center;">Talk to us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="footer-brand" href="index.html">Nexa<span>Studio</span></a>
+          <p class="footer-tagline">Crafting digital experiences that matter.</p>
+        </div>
+        <div class="col-6 col-md-2 offset-md-2">
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <p class="footer-heading">Services</p>
+          <ul class="footer-links">
+            <li><a href="#">Brand Design</a></li>
+            <li><a href="#">Web Dev</a></li>
+            <li><a href="#">UI / UX</a></li>
+            <li><a href="#">Strategy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <p class="footer-heading">Connect</p>
+        <ul>
+  <li><a href="#">Instagram</a></li>
+  <li><a href="#">LinkedIn</a></li>
+  <li><a href="#">Dribbble</a></li>
+  <li><a href="contact.html">Email us</a></li>
+      <li><a href="https://wa.me/923492057860" target="_blank" class="whatsapp-btn">WhatsApp</a></li>
+</ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <p class="footer-copy">&copy; 2026 NexaStudio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

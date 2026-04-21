@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — salman NexaStudio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-section {
+      padding: 5rem 0;
+    }
+
+    .contact-info {
+      padding-right: 3rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+    }
+
+    .info-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .95rem;
+    }
+
+    .info-label {
+      font-size: .65rem;
+      font-weight: 500;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .25rem;
+    }
+
+    .info-value {
+      font-size: .9rem;
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .info-sub {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 2.5rem;
+    }
+
+    .form-label {
+      font-size: .68rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .4rem;
+    }
+
+    .form-control,
+    .form-select {
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: .88rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      padding: .7rem 1rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(200, 82, 42, .1);
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-submit {
+      width: 100%;
+      font-size: .82rem;
+      font-weight: 500;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      padding: .9rem 2rem;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-submit:hover {
+      background: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .success-msg {
+      display: none;
+      background: #eaf6ef;
+      border: 1px solid #b6dfc5;
+      border-radius: 3px;
+      padding: 1rem 1.25rem;
+      font-size: .88rem;
+      color: #2d6a4f;
+      margin-top: 1rem;
+    }
+
+    /* MAP PLACEHOLDER */
+    .map-section {
+      padding: 0 0 5rem;
+    }
+
+    .map-box {
+      background: var(--ink);
+      border-radius: 4px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .map-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(200, 82, 42, .3);
+      animation: ring-expand 2.4s ease-out infinite;
+    }
+
+    .map-ring:nth-child(2) {
+      animation-delay: .8s;
+    }
+
+    .map-ring:nth-child(3) {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes ring-expand {
+      0% {
+        width: 12px;
+        height: 12px;
+        opacity: 1;
+      }
+
+      100% {
+        width: 120px;
+        height: 120px;
+        opacity: 0;
+      }
+    }
+
+    .map-label {
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 239, .4);
+      margin-top: 3.5rem;
+    }
+
+    /* FAQ */
+    .faq-section {
+      background: var(--white);
+      padding: 5rem 0;
+    }
+
+    .accordion-button {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .92rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--white);
+      border-radius: 0 !important;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--accent);
+      background: var(--white);
+      box-shadow: none;
+    }
+
+    .accordion-button::after {
+      filter: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: none;
+    }
+
+    .accordion-item {
+      border: none;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 !important;
+    }
+
+    .accordion-body {
+      font-size: .88rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      padding-top: 0;
+    }
+
+    @media (max-width: 991.98px) {
+      .contact-info {
+        padding-right: 0;
+        margin-bottom: 2.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="site-nav navbar navbar-expand-lg">
+    <div class="container">
+      <a class="nav-brand" href="index.html">Nexa<span>Studio</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                <li><a href="https://wa.me/923492057860" target="_blank" class="whatsapp-btn">WhatsApp</a></li>
+
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn-nav" href="contact.html">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <p class="page-eyebrow">Get in touch</p>
+      <h1 class="page-title">Let's start a<br /><em>conversation.</em></h1>
+      <p class="page-subtitle">Tell us about your project. We'll get back to you within 24 hours with honest thoughts
+        and a clear next step.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- INFO -->
+        <div class="col-lg-4">
+          <div class="contact-info">
+            <p class="section-label">Reach us</p>
+            <div class="info-item">
+              <div class="info-icon">✉</div>
+              <div>
+                <div class="info-label">Email</div>
+                <div class="info-value">salman@nexastudio.co</div>
+                <div class="info-sub">Replies within 24 hours</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📞</div>
+              <div>
+                <div class="info-label">Phone</div>
+                <div class="info-value">+923492057860</div>
+                <div class="info-sub">Mon – Fri, 9am – 6pm PKT</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-label">Studio</div>
+                <div class="info-value">Clifton, Karachi</div>
+                <div class="info-sub">Pakistan · Remote-first team</div>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">⏱</div>
+              <div>
+                <div class="info-label">Availability</div>
+                <div class="info-value">Currently accepting projects</div>
+                <div class="info-sub">Next slot: June 2026</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FORM -->
+        <div class="col-lg-8">
+          <div class="contact-form-wrap">
+            <p class="section-label" style="margin-bottom:1.5rem;">Send a message</p>
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="form-label">Your name</label>
+                    <input type="text" class="form-control" placeholder="e.g. Aisha Khan" required />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="form-label">Email address</label>
+                    <input type="email" class="form-control" placeholder="you@company.com" required />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="form-label">Company / Brand</label>
+                    <input type="text" class="form-control" placeholder="Your company name" />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <label class="form-label">Service interested in</label>
+                    <select class="form-select">
+                      <option value="">Select a service…</option>
+                      <option>Brand Design & Identity</option>
+                      <option>Web Design & Development</option>
+                      <option>Digital Strategy & Consulting</option>
+                      <option>Full package (all three)</option>
+                      <option>Not sure yet</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label">Estimated budget</label>
+                    <select class="form-select">
+                      <option value="">Select a range…</option>
+                      <option>Under $2,000</option>
+                      <option>$2,000 – $5,000</option>
+                      <option>$5,000 – $10,000</option>
+                      <option>$10,000+</option>
+                      <option>Let's discuss</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="form-group">
+                    <label class="form-label">Tell us about your project</label>
+                    <textarea class="form-control"
+                      placeholder="Describe your goals, timeline, and anything else we should know…"
+                      required></textarea>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-submit">Send message →</button>
+                  <div class="success-msg" id="successMsg">
+                    ✓ Message sent! We'll be in touch within 24 hours.
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="map-section">
+    <div class="container">
+      <div class="map-box">
+        <div class="map-ring"></div>
+        <div class="map-ring"></div>
+        <div class="map-ring"></div>
+        <div class="map-dot"></div>
+        <p class="map-label">Clifton, Karachi — Remote-first studio</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-5 mb-4 mb-md-0">
+          <p class="section-label">FAQs</p>
+          <h2 class="section-title" style="margin-bottom:0;">Common questions,<br />honest answers.</h2>
+        </div>
+        <div class="col-md-7">
+          <div class="accordion" id="faqAccordion">
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  How long does a typical project take?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Brand identity projects run 3–5 weeks. Website builds range from 4–10 weeks
+                  depending on scope. We'll give you a clear timeline during our first call.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq2">
+                  Do you work with international clients?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Yes — we're a remote-first studio and work with clients across 14 countries.
+                  All collaboration happens via video calls, shared documents, and project management tools.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq3">
+                  What information do you need to get started?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">A brief overview of your business, what you're looking to achieve, your
+                  timeline, and a rough budget range. That's enough for us to have a meaningful first conversation.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#faq4">
+                  Do you offer payment plans?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">Yes. We typically work on a 50/50 split (50% upfront, 50% on delivery) or a
+                  milestone-based payment schedule for larger projects.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <a class="footer-brand" href="index.html">salman Nexa<span>Studio</span></a>
+          <p class="footer-tagline">Crafting digital experiences that matter.</p>
+        </div>
+        <div class="col-6 col-md-2 offset-md-2">
+          <p class="footer-heading">Pages</p>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-2">
+          <p class="footer-heading">Services</p>
+          <ul class="footer-links">
+            <li><a href="services.html">Brand Design</a></li>
+            <li><a href="services.html">Web Dev</a></li>
+            <li><a href="services.html">UI / UX</a></li>
+            <li><a href="services.html">Strategy</a></li>
+          </ul>
+        </div>
+        <div class="col-md-2">
+          <p class="footer-heading">Connect</p>
+          <ul class="footer-links">
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Dribbble</a></li>
+            <li><a href="contact.html">Email us</a></li>
+            <li><a href="https://wa.me/923492057860" target="_blank">WhatsApp</a></li>
+            
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider" />
+      <p class="footer-copy">&copy; 2026 salman NexaStudio. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  </script>
+</body>
+
+</html>
